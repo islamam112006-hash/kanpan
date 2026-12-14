@@ -3,6 +3,8 @@
 A small Kanban board for managing tasks across three columns: **To Do**, **In Progress** and **Completed**.
 Built without a framework, using TypeScript compiled to JavaScript, plain DOM APIs and Tailwind CSS.
 
+**Live demo:** https://islamam112006-hash.github.io/kanpan/
+
 ## Features
 
 - Create, edit and delete tasks
@@ -31,9 +33,7 @@ js/
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder with any static server.
-
-To rebuild the CSS after changing styles:
+Open `index.html` in a browser, or use the live demo. To rebuild the CSS after changing styles:
 
 ```bash
 npm install
