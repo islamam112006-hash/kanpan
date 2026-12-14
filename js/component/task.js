@@ -1,5 +1,8 @@
 import Priority from "../Enum/priority.js";
 import Status from "../Enum/status.js";
+function pluralAgo(value, unit) {
+    return `${value} ${unit}${value === 1 ? "" : "s"} ago`;
+}
 export default class Task {
     data;
     mainUI;
@@ -8,12 +11,19 @@ export default class Task {
     inProgressCount = document.getElementById("inProgressCount");
     tasksInProgress = document.getElementById("tasks-in-progress");
     completedCount = document.getElementById("completedCount");
+    todoCountLabel = document.getElementById("todoCountLabel");
+    inProgressCountLabel = document.getElementById("inProgressCountLabel");
+    completedCountLabel = document.getElementById("completedCountLabel");
     tasksCompleted = document.getElementById("tasks-completed");
     currentTaskStatus = null;
     currentTaskCreateAt = null;
     constructor(data, mainUI) {
         this.data = data;
         this.mainUI = mainUI;
+    }
+    setCount(count, label, value) {
+        count.innerText = value.toString();
+        label.innerText = value === 1 ? "task" : "tasks";
     }
     getCurrentTaskStatus() {
         return this.currentTaskStatus;
@@ -104,41 +114,32 @@ export default class Task {
             priorityTxt = `text-red-600`;
             priorityDot = `bg-red-600`;
         }
-        let time;
+        let time = "";
         const now = new Date();
         if (task.createdAt) {
             const createdSince = now.getTime() - task.createdAt;
             const differenceOfMin = Math.floor(createdSince / 60000);
+            const differenceOfHour = Math.floor(differenceOfMin / 60);
+            const differenceOfDay = Math.floor(differenceOfHour / 24);
+            const differenceOfMonth = Math.floor(differenceOfDay / 30);
+            const differenceOfYear = Math.floor(differenceOfMonth / 12);
             if (differenceOfMin === 0) {
                 time = `Just now`;
             }
+            else if (differenceOfHour < 1) {
+                time = pluralAgo(differenceOfMin, "minute");
+            }
+            else if (differenceOfDay < 1) {
+                time = pluralAgo(differenceOfHour, "hour");
+            }
+            else if (differenceOfMonth < 1) {
+                time = pluralAgo(differenceOfDay, "day");
+            }
+            else if (differenceOfYear < 1) {
+                time = pluralAgo(differenceOfMonth, "month");
+            }
             else {
-                if (differenceOfMin >= 60) {
-                    const differenceOfHour = Math.floor(differenceOfMin / 60);
-                    if (differenceOfHour >= 24) {
-                        const createdAt = new Date(task.createdAt);
-                        let years = now.getFullYear() - createdAt.getFullYear();
-                        if (years > 0) {
-                            time = `${years}year ago`;
-                        }
-                        else {
-                            let months = now.getMonth() - createdAt.getMonth();
-                            if (months > 0) {
-                                time = `${months}months ago`;
-                            }
-                            else {
-                                let days = now.getDate() - createdAt.getDate();
-                                time = `${days}days ago`;
-                            }
-                        }
-                    }
-                    else {
-                        time = `${differenceOfHour}h ago`;
-                    }
-                }
-                else {
-                    time = `${differenceOfMin}min ago`;
-                }
+                time = pluralAgo(differenceOfYear, "year");
             }
         }
         return `
@@ -259,11 +260,11 @@ export default class Task {
             }
         }
         if (toDoContainer.length) {
-            this.todoCount.innerText = toDoContainer.length.toString();
+            this.setCount(this.todoCount, this.todoCountLabel, toDoContainer.length);
             this.tasksTodo.innerHTML = toDoContainer.join("");
         }
         else {
-            this.todoCount.innerText = "0";
+            this.setCount(this.todoCount, this.todoCountLabel, 0);
             this.tasksTodo.innerHTML = `
             <div class="flex flex-col items-center justify-center py-12 text-slate-400">
               <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-50"></i>
@@ -273,11 +274,11 @@ export default class Task {
       `;
         }
         if (inProgressContainer.length) {
-            this.inProgressCount.innerText = inProgressContainer.length.toString();
+            this.setCount(this.inProgressCount, this.inProgressCountLabel, inProgressContainer.length);
             this.tasksInProgress.innerHTML = inProgressContainer.join("");
         }
         else {
-            this.inProgressCount.innerText = "0";
+            this.setCount(this.inProgressCount, this.inProgressCountLabel, 0);
             this.tasksInProgress.innerHTML = `
             <div class="flex flex-col items-center justify-center py-12 text-slate-400">
               <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-50"></i>
@@ -287,11 +288,11 @@ export default class Task {
       `;
         }
         if (completedContainer.length) {
-            this.completedCount.innerText = completedContainer.length.toString();
+            this.setCount(this.completedCount, this.completedCountLabel, completedContainer.length);
             this.tasksCompleted.innerHTML = completedContainer.join("");
         }
         else {
-            this.completedCount.innerText = "0";
+            this.setCount(this.completedCount, this.completedCountLabel, 0);
             this.tasksCompleted.innerHTML = `
             <div class="flex flex-col items-center justify-center py-12 text-slate-400">
               <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-50"></i>
