@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./assets/vite.svg">
+    <link rel="icon" type="image/svg+xml" href="./assets/kanban.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./fontawesome/css/all.min.css" />
     <link rel="stylesheet" href="./css/style.css" />
@@ -60,7 +60,7 @@
               <div class="flex-1">
                 <h2 class="font-semibold text-slate-800">To Do</h2>
                 <p class="text-xs text-slate-400">
-                  <span id="todoCount">0</span> tasks
+                  <span id="todoCount">0</span> <span id="todoCountLabel">tasks</span>
                 </p>
               </div>
             </div>
@@ -92,7 +92,7 @@
               <div class="flex-1">
                 <h2 class="font-semibold text-slate-800">In Progress</h2>
                 <p class="text-xs text-slate-400">
-                  <span id="inProgressCount">0</span> tasks
+                  <span id="inProgressCount">0</span> <span id="inProgressCountLabel">tasks</span>
                 </p>
               </div>
             </div>
@@ -126,7 +126,7 @@
               <div class="flex-1">
                 <h2 class="font-semibold text-slate-800">Completed</h2>
                 <p class="text-xs text-slate-400">
-                  <span id="completedCount">0</span> tasks
+                  <span id="completedCount">0</span> <span id="completedCountLabel">tasks</span>
                 </p>
               </div>
             </div>
@@ -154,12 +154,8 @@
           class="text-slate-400 text-sm flex items-center justify-center gap-2"
         >
           Made with
-          <i class="fa-solid fa-heart text-rose-500 animate-pulse"></i> by
-          <a
-            href="https://github.com/islamam112006-hash"
-            class="text-slate-400 hover:text-white transition-colors"
-            >Islam Ayman</a
-          >
+          <i class="fa-solid fa-heart text-rose-500 animate-pulse"></i> by Route
+          Academy
         </p>
       </footer>
       <!-- Modle OverLayer -->
